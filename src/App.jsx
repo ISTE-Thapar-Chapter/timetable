@@ -4,7 +4,6 @@ import { BrowserRouter } from "react-router-dom";
 import DoomIntroOverlay from "@/components/DoomIntroOverlay";
 import DoomMascot from "@/components/DoomMascot";
 import MaintenanceMode from "@/components/MaintenanceMode";
-import CONFIG from "@/config";
 import { Analytics } from "@vercel/analytics/react";
 
 function App() {
@@ -19,7 +18,10 @@ function App() {
     }
   }, []);
 
-  if (CONFIG.IS_MAINTENANCE_MODE) {
+  const isMaintenanceMode =
+    import.meta.env.VITE_IS_MAINTENANCE_MODE?.trim().toLowerCase() !== "false";
+
+  if (isMaintenanceMode) {
     return <MaintenanceMode />;
   }
 

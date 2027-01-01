@@ -1,7 +1,13 @@
 import React from 'react';
-import CONFIG from '@/config';
 
 const MaintenanceMode = () => {
+  const description =
+    import.meta.env.VITE_MAINTENANCE_DESCRIPTION ||
+    "System updates and performance optimizations are currently underway. We apologize for the inconvenience and appreciate your patience!";
+  const statusMessage =
+    import.meta.env.VITE_MAINTENANCE_STATUS_MESSAGE ||
+    "Upgrading Database & Infrastructure";
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
       {/* Subtle Background Glows */}
@@ -28,7 +34,7 @@ const MaintenanceMode = () => {
 
         {/* Description Message */}
         <p className="text-slate-400 text-sm leading-relaxed">
-          {CONFIG.MAINTENANCE_DESCRIPTION}
+          {description}
         </p>
 
         {/* Operational Status Card (No duration part) */}
@@ -37,7 +43,7 @@ const MaintenanceMode = () => {
             <span className="text-slate-400">Status</span>
             <span className="flex items-center gap-1.5 text-amber-400 font-medium">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-              {CONFIG.MAINTENANCE_STATUS_MESSAGE}
+              {statusMessage}
             </span>
           </div>
         </div>
