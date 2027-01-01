@@ -239,10 +239,10 @@ const getTypeBadgeColors = (type) => {
 };
 
 const CALENDAR_NAME = "Timetable";
-const SEMESTER_START = "2026-07-27";
-const SEMESTER_END = "2026-12-20";
+const SEMESTER_START = "2027-01-04";
+const SEMESTER_END = "2027-05-20";
 const TIME_ZONE = "Asia/Kolkata";
-const UNTIL_RULE = "20261220T182959Z"; // 2026-12-20 23:59:59 in IST
+const UNTIL_RULE = "20270520T182959Z"; // 2027-05-20 23:59:59 in IST
 
 const DAY_MAP = {
   Sunday: 0,
